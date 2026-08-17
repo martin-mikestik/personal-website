@@ -1,0 +1,42 @@
+# Structured CV data. This is placeholder content - replace it with your real
+# history.
+#
+# You said you maintain the CV *PDF* separately, so nothing here generates a
+# PDF. This file exists because the CV *web page* still needs content, and
+# structured data beats prose: it can also feed the home page, be reordered by
+# the template, and be translated per language later. If you ever change your
+# mind about generating the PDF, the source is already here.
+#
+# Dates are ISO 8601. Omit `end` to mean "still there".
+
+headline: Software developer
+location: Bratislava, Slovakia
+
+experience:
+  - role: Junior Developer
+    org: Example Company
+    url: https://example.com
+    start: 2025-06
+    highlights:
+      - Placeholder bullet - what you built and what changed because of it.
+      - Prefer outcomes over responsibilities.
+
+  - role: Intern
+    org: Another Company
+    start: 2024-07
+    end: 2024-09
+    highlights:
+      - Placeholder bullet.
+
+education:
+  - qualification: BSc Computer Science
+    org: Example University
+    start: 2022-09
+    end: 2025-06
+    note: Placeholder - thesis topic or notable coursework.
+
+skills:
+  - group: Languages
+    items: [Python, C, JavaScript]
+  - group: Tools
+    items: [Git, Linux, Hugo]

@@ -1,0 +1,41 @@
+# The main navigation menu. This file is the single source of truth for what
+# appears in the header and in what order.
+#
+# `id`     -> looked up in i18n/<lang>.toml as `menu_<id>` to get the label,
+#             so labels translate without touching this file.
+# `url`    -> site-relative, always with a trailing slash.
+# `weight` -> sort order, low to high.
+#
+# To add a section: create content/<name>/, then add an entry here and a
+# `menu_<id>` string to every file in i18n/.
+
+- id: home
+  url: /
+  weight: 1
+
+- id: projects
+  url: /projects/
+  weight: 2
+
+- id: cv
+  url: /cv/
+  weight: 3
+
+# Deferred until there is real content behind them (empty sections read as
+# abandonment). Uncomment one at a time as it fills up.
+#
+# - id: essays
+#   url: /essays/
+#   weight: 4
+#
+# - id: photos
+#   url: /photos/
+#   weight: 5
+#
+# - id: crafts
+#   url: /crafts/
+#   weight: 6
+#
+# - id: links
+#   url: /links/
+#   weight: 7
