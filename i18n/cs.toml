@@ -1,0 +1,59 @@
+# Czech UI strings. Kept in sync with en.toml even though the Czech language
+# is not enabled yet in hugo.toml - so turning it on is a one-line change.
+
+[menu_home]
+other = "Domů"
+
+[menu_projects]
+other = "Projekty"
+
+[menu_cv]
+other = "Životopis"
+
+[menu_essays]
+other = "Eseje"
+
+[menu_photos]
+other = "Fotografie"
+
+[menu_crafts]
+other = "Tvorba"
+
+[menu_links]
+other = "Odkazy"
+
+[cv_download]
+other = "Stáhnout PDF"
+
+[projects_all]
+other = "Všechny projekty"
+
+[projects_featured]
+other = "Vybrané projekty"
+
+[project_source]
+other = "Zdrojový kód"
+
+[project_demo]
+other = "Ukázka"
+
+[project_role]
+other = "Role"
+
+[project_stack]
+other = "Technologie"
+
+[skip_to_content]
+other = "Přejít na obsah"
+
+[cv_experience]
+other = "Praxe"
+
+[cv_education]
+other = "Vzdělání"
+
+[cv_skills]
+other = "Dovednosti"
+
+[cv_present]
+other = "současnost"

@@ -1,0 +1,59 @@
+# English UI strings. Only chrome/labels belong here - never page content.
+# Every key must also exist in cs.toml once Czech is enabled.
+
+[menu_home]
+other = "Home"
+
+[menu_projects]
+other = "Projects"
+
+[menu_cv]
+other = "CV"
+
+[menu_essays]
+other = "Essays"
+
+[menu_photos]
+other = "Photos"
+
+[menu_crafts]
+other = "Crafts"
+
+[menu_links]
+other = "Links"
+
+[cv_download]
+other = "Download PDF"
+
+[projects_all]
+other = "All projects"
+
+[projects_featured]
+other = "Selected projects"
+
+[project_source]
+other = "Source"
+
+[project_demo]
+other = "Live demo"
+
+[project_role]
+other = "Role"
+
+[project_stack]
+other = "Stack"
+
+[skip_to_content]
+other = "Skip to content"
+
+[cv_experience]
+other = "Experience"
+
+[cv_education]
+other = "Education"
+
+[cv_skills]
+other = "Skills"
+
+[cv_present]
+other = "present"
