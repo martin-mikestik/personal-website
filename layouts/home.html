@@ -1,0 +1,18 @@
+{{ define "main" }}
+  <section class="intro">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </section>
+
+  {{- /* Featured projects: any project with `featured: true` in front matter. */}}
+  {{- $featured := where (where .Site.RegularPages "Section" "projects") "Params.featured" true }}
+  {{- with $featured.ByDate.Reverse }}
+    <section class="section">
+      <h2>{{ i18n "projects_featured" }}</h2>
+      <div class="cards">
+        {{- range . }}{{ partial "project-card.html" . }}{{ end }}
+      </div>
+      <p><a href="{{ "projects/" | relLangURL }}">{{ i18n "projects_all" }} →</a></p>
+    </section>
+  {{- end }}
+{{ end }}

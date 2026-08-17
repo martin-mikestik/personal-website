@@ -1,0 +1,40 @@
+{{- /*
+  Renders the main nav from data/menu.yaml. This template knows nothing about
+  which sections exist - add an entry to that file and it appears here.
+*/ -}}
+{{- $page := . -}}
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="site-title" href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a>
+
+    <nav class="nav" aria-label="Main">
+      <ul>
+        {{- range sort hugo.Data.menu "weight" }}
+          {{- /* The leading slash is trimmed deliberately: Hugo treats an
+                 already-rooted path as final and drops the baseURL subpath,
+                 which silently breaks every nav link on a project-page host
+                 like username.github.io/repo/. */}}
+          {{- $url := (strings.TrimPrefix "/" .url) | relLangURL }}
+          {{- $current := eq (strings.TrimSuffix "/" $page.RelPermalink) (strings.TrimSuffix "/" $url) }}
+          <li>
+            <a href="{{ $url }}"{{ if $current }} aria-current="page"{{ end }}>
+              {{ i18n (printf "menu_%s" .id) }}
+            </a>
+          </li>
+        {{- end }}
+      </ul>
+    </nav>
+
+    {{- /* Language switcher: hidden while only one language is enabled. */}}
+    {{- if gt (len hugo.Sites) 1 }}
+      <ul class="lang-switch">
+        {{- range hugo.Sites }}
+          {{- /* Link to the translation of the current page if it exists,
+                 otherwise to that language's home page. */}}
+          {{- $target := or (index (where $page.AllTranslations "Language.Lang" .Language.Lang) 0) .Home }}
+          <li><a href="{{ $target.RelPermalink }}" lang="{{ .Language.Locale }}">{{ .Language.Label }}</a></li>
+        {{- end }}
+      </ul>
+    {{- end }}
+  </div>
+</header>

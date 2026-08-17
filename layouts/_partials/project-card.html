@@ -1,0 +1,10 @@
+{{- /* One project in a listing. Used by the home page and /projects/. */ -}}
+<article class="card">
+  <h3 class="card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  {{- with .Params.summary }}<p class="card__summary">{{ . }}</p>{{ end }}
+  {{- with .Params.stack }}
+    <ul class="tags">
+      {{- range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+  {{- end }}
+</article>

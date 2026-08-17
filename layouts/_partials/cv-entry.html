@@ -1,0 +1,19 @@
+{{- /*
+  One CV row. Called with a dict so it serves both experience and education.
+  Expects: title, org, url (optional), start, end (optional), highlights
+  (optional list), note (optional).
+*/ -}}
+<div class="cv-entry">
+  <h3 class="cv-entry__title">
+    {{ .title }}{{ with .org }} — {{ with $.url }}<a href="{{ . }}">{{ $.org }}</a>{{ else }}{{ . }}{{ end }}{{ end }}
+  </h3>
+  <p class="cv-entry__dates">
+    {{ .start }} – {{ with .end }}{{ . }}{{ else }}{{ i18n "cv_present" }}{{ end }}
+  </p>
+  {{- with .highlights }}
+    <ul>
+      {{- range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+  {{- end }}
+  {{- with .note }}<p>{{ . }}</p>{{ end }}
+</div>

@@ -1,0 +1,36 @@
+{{ define "main" }}
+  <article class="prose">
+    <h1>{{ .Title }}</h1>
+
+    {{- /* Metadata block, driven entirely by front matter. */}}
+    <dl class="meta">
+      {{- with .Params.role }}
+        <dt>{{ i18n "project_role" }}</dt><dd>{{ . }}</dd>
+      {{- end }}
+      {{- with .Params.stack }}
+        <dt>{{ i18n "project_stack" }}</dt><dd>{{ delimit . ", " }}</dd>
+      {{- end }}
+      {{- if not .Date.IsZero }}
+        <dt>Date</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time></dd>
+      {{- end }}
+    </dl>
+
+    {{- if or .Params.repo .Params.demo }}
+      <p class="links">
+        {{- with .Params.repo }}<a class="button" href="{{ . }}">{{ i18n "project_source" }}</a>{{ end }}
+        {{- with .Params.demo }}<a class="button" href="{{ . }}">{{ i18n "project_demo" }}</a>{{ end }}
+      </p>
+    {{- end }}
+
+    {{- with .Params.cover_image }}
+      {{- /* Resized at build time - never ship the original. */}}
+      {{- with $.Resources.GetMatch . }}
+        {{- with .Resize "1200x webp q85" }}
+          <img class="cover" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">
+        {{- end }}
+      {{- end }}
+    {{- end }}
+
+    {{ .Content }}
+  </article>
+{{ end }}

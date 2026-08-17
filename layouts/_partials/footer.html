@@ -1,0 +1,9 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <p>
+      &copy; {{ now.Year }} {{ .Site.Params.author }}
+      {{- with .Site.Params.email }} · <a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+      {{- with .Site.Params.github }} · <a href="{{ . }}" rel="me">GitHub</a>{{ end }}
+    </p>
+  </div>
+</footer>

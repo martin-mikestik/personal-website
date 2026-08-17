@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  <ul class="list">
+    {{- range .Pages.ByDate.Reverse }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{- with .Params.summary }}<span class="list__summary">{{ . }}</span>{{ end }}
+      </li>
+    {{- end }}
+  </ul>
+{{ end }}

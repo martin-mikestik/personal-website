@@ -1,0 +1,48 @@
+{{ define "main" }}
+  {{- $cv := hugo.Data.cv }}
+  <article class="prose cv">
+    <header class="cv__header">
+      <h1>{{ .Title }}</h1>
+      <p class="cv__headline">
+        {{ $cv.headline }}{{ with $cv.location }} · {{ . }}{{ end }}
+      </p>
+      {{- /* The button appears by itself once you drop your separately
+             maintained PDF into static/files/ - and stays hidden (rather than
+             becoming a 404) until you do. */}}
+      {{- with .Site.Params.cvPdf }}
+        {{- if os.FileExists (path.Join "static" .) }}
+          <p><a class="button" href="{{ . | relURL }}">{{ i18n "cv_download" }}</a></p>
+        {{- end }}
+      {{- end }}
+    </header>
+
+    {{ .Content }}
+
+    <section>
+      <h2>{{ i18n "cv_experience" }}</h2>
+      {{- range $cv.experience }}
+        {{ partial "cv-entry.html" (dict "title" .role "org" .org "url" .url
+                                          "start" .start "end" .end
+                                          "highlights" .highlights) }}
+      {{- end }}
+    </section>
+
+    <section>
+      <h2>{{ i18n "cv_education" }}</h2>
+      {{- range $cv.education }}
+        {{ partial "cv-entry.html" (dict "title" .qualification "org" .org "url" .url
+                                          "start" .start "end" .end
+                                          "note" .note) }}
+      {{- end }}
+    </section>
+
+    <section>
+      <h2>{{ i18n "cv_skills" }}</h2>
+      <dl class="meta">
+        {{- range $cv.skills }}
+          <dt>{{ .group }}</dt><dd>{{ delimit .items ", " }}</dd>
+        {{- end }}
+      </dl>
+    </section>
+  </article>
+{{ end }}
