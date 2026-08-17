@@ -1,0 +1,62 @@
+# Site configuration.
+#
+# baseURL is the ONLY thing that has to change when you buy a domain.
+# Every link in the templates is generated relative to it.
+baseURL = "https://martin-mikestik.github.io/personal-website/"
+title = "Martin Mikestik"
+enableRobotsTXT = true
+
+# --- Languages -------------------------------------------------------------
+# English lives at the root (/cv/). When Czech is added it goes to /cs/cv/,
+# so no existing English URL ever changes.
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+
+[languages]
+  [languages.en]
+    locale = "en"
+    label = "English"
+    weight = 1
+
+# To enable Czech later, uncomment this block and add `*.cs.md` content files:
+#  [languages.cs]
+#    locale = "cs"
+#    label = "Čeština"
+#    weight = 2
+#    title = "Martin Mikestik"
+
+# --- URLs ------------------------------------------------------------------
+# URLs are a public API: they are built from the `slug` in each file's front
+# matter, never from the filename. Renaming a file cannot break a link.
+[permalinks]
+  [permalinks.page]
+    projects = "/projects/:slug/"
+    essays   = "/essays/:slug/"
+
+# --- Content rules ---------------------------------------------------------
+[markup]
+  [markup.goldmark.renderer]
+    # Raw HTML in markdown is stripped, not rendered. This is deliberate: it
+    # mechanically enforces "no HTML in content/".
+    unsafe = false
+  [markup.highlight]
+    noClasses = false
+    style = "github"
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[taxonomies]
+  tag = "tags"
+
+[outputs]
+  home = ["HTML", "RSS"]
+
+# --- Site-wide values available to templates as .Site.Params ---------------
+[params]
+  author = "Martin Mikestik"
+  description = "Projects, CV and writing by Martin Mikestik."
+  email = "martin.mikestik@gmail.com"
+  github = "https://github.com/martin-mikestik"
+  # Path to the separately-maintained CV PDF, dropped into static/files/.
+  cvPdf = "files/cv.pdf"

@@ -1,0 +1,62 @@
+name: Build and deploy
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  # Lets you re-run a deploy by hand from the Actions tab, without a commit.
+  workflow_dispatch:
+
+# Pin the Hugo version so a new Hugo release can never break a deploy
+# unannounced. Bump it deliberately.
+env:
+  HUGO_VERSION: 0.165.0
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never let two deploys race. Queue instead of cancelling, so a merge is
+# always followed by a matching deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Needed if you ever enable .Lastmod from git history.
+          fetch-depth: 0
+
+      - name: Install Hugo
+        run: |
+          curl -sSL -o hugo.deb \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i hugo.deb
+
+      - name: Build
+        run: hugo --gc --minify --logLevel info
+
+      - name: Check internal links
+        run: python3 scripts/check_links.py public
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    # Pull requests build and get link-checked, but only master publishes.
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
